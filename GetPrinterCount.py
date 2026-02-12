@@ -182,7 +182,7 @@ def check_host_reachable(ip: str, timeout: int = 2, debug: bool = False) -> bool
     port_22_open = check_port_open(ip, 22, timeout)
     port_443_open = check_port_open(ip, 443, timeout)
     
-    is_reachable = port_22_open or port_443_open
+    is_reachable = port_22_open or port_443_open or port_80_open
     
     if debug:
         ports_status = []
@@ -196,7 +196,7 @@ def check_host_reachable(ip: str, timeout: int = 2, debug: bool = False) -> bool
         if is_reachable:
             print(f"[DEBUG] 連線測試 {ip}: 成功 ({', '.join(ports_status)})")
         else:
-            print(f"[DEBUG] 連線測試 {ip}: 失敗 (22和443端口都無法連線)")
+            print(f"[DEBUG] 連線測試 {ip}: 失敗 (8022和443端口都無法連線)")
     
     return is_reachable
 

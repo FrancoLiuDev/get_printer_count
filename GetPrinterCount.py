@@ -178,6 +178,7 @@ def check_host_reachable(ip: str, timeout: int = 2, debug: bool = False) -> bool
     :return: True 表示至少一個端口可連線，False 表示都無法連線
     """
     # 測試 SSH (22) 和 HTTPS (443) 端口
+    port_80_open = check_port_open(ip, 80, timeout)
     port_22_open = check_port_open(ip, 22, timeout)
     port_443_open = check_port_open(ip, 443, timeout)
     
@@ -185,6 +186,8 @@ def check_host_reachable(ip: str, timeout: int = 2, debug: bool = False) -> bool
     
     if debug:
         ports_status = []
+        if port_80_open:
+            ports_status.append("80:開放")
         if port_22_open:
             ports_status.append("22:開放")
         if port_443_open:
